@@ -6,6 +6,7 @@ const contextOptions: IContextOptions = {
     lang: ["pl", "en"],
     size: ["normal", "large", "small"],
     bossView: ["grid", "list", "both"],
+    condensed: ["false", "true"]
 };
 
 function toggleContext<T extends IContextTogglables, U extends keyof IContextOptions>(state: T, value: U): T[U] | false {
@@ -48,6 +49,13 @@ export default function ContextReducer(state: IContextTogglables, action: {type:
             if (newValue) {
                 localStorage.setItem(action.type, newValue);
                 return {...oldState, lang: newValue}
+            }
+            return oldState;
+        case "condensed":
+            newValue = toggleContext(state, action.type);
+            if (newValue) {
+                localStorage.setItem(action.type, newValue);
+                return {...oldState, condensed: newValue}
             }
             return oldState;
         default:

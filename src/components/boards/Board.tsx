@@ -1,5 +1,9 @@
 import { Suspense, useContext, useEffect, useMemo, useReducer, useState } from "react";
 import { Await, useLoaderData, useOutletContext, useParams } from "react-router";
+import {
+    useFocusable,
+    FocusContext
+} from '@noriginmedia/norigin-spatial-navigation-react';
 import type {
     IData,
     IDataCoop,
@@ -54,6 +58,8 @@ export default function Board(
     const [finished, setFinished] = useState(false);
     const [score, setScore] = useState(initialScore);
 
+    const { ref, focusKey, focusSelf } = useFocusable({ focusKey: 'BOARD', isFocusBoundary: true });
+
     // save/load
     let gameStateId = [gameParams.type, gameParams.set, gameParams.seed].join(
         "-",
@@ -86,7 +92,8 @@ export default function Board(
         playerOrder,
         saveGame,
         data: data as IDataCoop,
-        setWords
+        setWords,
+        outletContext
     })
 
     const handleGuess = useHandleGuess({
@@ -137,6 +144,9 @@ export default function Board(
         }
 
         outletContext.setCoop(props.coop && playerOrder);
+        outletContext.setBgColor(playerOrder[state.activePlayer]);
+
+        focusSelf();
 
         return cleanup;
     }, []);
@@ -184,33 +194,41 @@ export default function Board(
             }
         }
 
+        console.log('board [2]');
+        focusSelf();
+
     }, [state.guesses]);
 
     return (
-        <Suspense fallback={<p>loading</p>}>
-            <Await resolve={data}>
-                <div
-                    className={`game-container flex gap-8 ${state.activePlayer === 0 ? "active-red" : ""}${state.activePlayer === 1 ? "active-blue" : ""}${state.activePlayer === 2 ? "active-green" : ""} ${props.coop ? "coop" : ""}`}
-                    role="application"
-                >
-                    <ScoreBoard
-                        activePlayer={state.activePlayer}
-                        guesses={state.guesses}
-                        playerOrder={playerOrder}
-                        onChangeActivePlayer={() => {
-                            handleChangeActivePlayer();
-                        }}
-                        score={score}
-                        changeCount={state.changeCount}
-                    />
-                    <WordBoard
-                        words={props.coop ? words : data.words as IReadyData[]}
-                        onClick={handleGuessWithModal}
-                        guesses={state.guesses}
-                        finished={finished}
-                    />
-                </div>
-            </Await>
-        </Suspense>
+        <FocusContext.Provider value={focusKey}>
+            <Suspense fallback={<p>loading</p>}>
+                <Await resolve={data}>
+
+                        <div
+                            className={`game-container justify-center flex gap-8 ${state.activePlayer === 0 ? "active-red" : ""}${state.activePlayer === 1 ? "active-blue" : ""}${state.activePlayer === 2 ? "active-green" : ""} ${props.coop ? "coop" : ""}`}
+                            role="application"
+                            ref={ref}
+                        >
+                            <ScoreBoard
+                                activePlayer={state.activePlayer}
+                                guesses={state.guesses}
+                                playerOrder={playerOrder}
+                                onChangeActivePlayer={() => {
+                                    handleChangeActivePlayer();
+                                }}
+                                score={score}
+                                changeCount={state.changeCount}
+                            />
+                            <WordBoard
+                                words={props.coop ? words : data.words as IReadyData[]}
+                                onClick={handleGuessWithModal}
+                                guesses={state.guesses}
+                                finished={finished}
+                            />
+                        </div>
+
+                </Await>
+            </Suspense>
+        </FocusContext.Provider>
     );
 }

@@ -5,7 +5,8 @@ const initialTogglables: IContextTogglables = {
     theme: "light",
     lang: "pl",
     size: "normal",
-    bossView: "list"
+    bossView: "list",
+    condensed: "false"
 }
 
 const initialContext: IContext = {

@@ -5,6 +5,7 @@ export interface IContextTogglables {
     theme: "light" | "dark" | "halloween" | "xmas";
     lang: "pl" | "en";
     size: "normal" | "small" | "large";
+    condensed: "false" | "true";
     bossView: "grid" | "list" | "both";
 }
 

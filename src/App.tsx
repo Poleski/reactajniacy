@@ -1,4 +1,5 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
+import { init } from '@noriginmedia/norigin-spatial-navigation-core';
 import "./App.css";
 import Main from "./components/Main";
 import Board from "./components/boards/Board";
@@ -40,6 +41,11 @@ const router = createBrowserRouter([
         ],
     },
 ]);
+
+init({
+    debug: false,
+    visualDebug: false
+});
 
 export default function App() {
     return <RouterProvider router={router}/>;

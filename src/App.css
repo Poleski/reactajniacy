@@ -12,6 +12,7 @@
 @custom-variant coopRed (&:where(.coop-red, .coop-red *));
 @custom-variant coopBlue (&:where(.coop-blue, .coop-blue *));
 @custom-variant coopGreen (&:where(.coop-green, .coop-green *));
+@custom-variant focused (&:where(.focused, .focused *));
 
 @source inline("grid-cols-4 grid-cols-5 grid-cols-6 grid-rows-4 grid-rows-5 grid-rows-6");
 

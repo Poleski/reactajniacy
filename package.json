@@ -14,6 +14,8 @@
     "test:browser": "vitest --config=vitest.browser.config.ts"
   },
   "dependencies": {
+    "@noriginmedia/norigin-spatial-navigation-core": "^4.1.1",
+    "@noriginmedia/norigin-spatial-navigation-react": "^3.3.0",
     "@tailwindcss/vite": "^4.3.3",
     "motion": "^12.9.4",
     "react": "^19.0.0",

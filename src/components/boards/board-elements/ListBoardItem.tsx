@@ -47,7 +47,7 @@ export default function ListBoardItem(props: React.PropsWithChildren<IListBoardI
                 );
             }
         }
-    }, [props.clicked]);
+    }, [props.clicked, props.word.role]);
 
     return (
         <li className={`${isImage ? "picture" : ""}`}>

@@ -1,5 +1,6 @@
 import buttonize from "../../a11y/buttonize.ts";
 import { useContext } from "react";
+import { useFocusable } from '@noriginmedia/norigin-spatial-navigation-react';
 import type { ISchemaPlayersOnly } from "../../../models/data.models.ts";
 import MainContext from "../../Context.tsx";
 
@@ -14,6 +15,11 @@ export function ScoreBoardToggle(
     props: React.PropsWithChildren<IScoreBoardToggleProps>,
 ) {
     const { animationDelay } = useContext(MainContext);
+    const { ref, focused } = useFocusable({
+        onEnterPress: () => {
+            props.onChangeActivePlayer();
+        }
+    });
 
     const toggleClass =
         props.activePlayer === 0
@@ -33,8 +39,9 @@ export function ScoreBoardToggle(
     return (
         <div className="player-toggle-container center">
             <button
-                className={`block toggle relative border-2 rounded-full w-full max-w-48 h-16 my-4 mx-auto cursor-pointer ${toggleClass}`}
+                className={`block toggle relative border-2 rounded-full w-full max-w-48 h-16 my-4 mx-auto cursor-pointer ${focused ? 'focused' : ''} focused:red:border-t-light-red focused:blue:border-t-light-blue focused:green:border-t-light-green ${toggleClass}`}
                 {...buttonize(props.onChangeActivePlayer)}
+                ref={ref}
                 style={{transition: `background ${animationDelay}ms ease`}}
             >
                 <div

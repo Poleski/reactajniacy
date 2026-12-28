@@ -48,7 +48,7 @@ export default function BossBoard() {
                 outletContext.setBgColor("green")
             }
         }
-    }, [player])
+    }, [player, outletContext])
 
     return (
         <Suspense fallback={<p>loading</p>}>

@@ -1,4 +1,4 @@
-import type { Dispatch, SetStateAction} from "react";
+import { type Dispatch, type SetStateAction, useContext } from "react";
 import { useLocation } from "react-router";
 import type {
     IGuessedData,
@@ -8,6 +8,7 @@ import type {
 } from "../../../models/data.models.ts";
 import WordBoardItem from './WordBoardItem.tsx';
 import getAllClicked from "../../../utils/getAllClicked.ts";
+import MainContext from "../../Context.tsx";
 
 interface IWordBoardProps {
     words: IReadyData[];
@@ -23,6 +24,7 @@ export default function WordBoard(
     props: React.PropsWithChildren<IWordBoardProps>,
 ) {
     const {pathname} = useLocation();
+    const {condensed} = useContext(MainContext);
     const isBoss = pathname.includes("/boss/") || pathname.includes("/bosscoop/");
     const wordCount = props.words.length;
     const gridColCount = Math.ceil(Math.sqrt(wordCount));
@@ -32,7 +34,7 @@ export default function WordBoard(
 
     return (
         <ul
-            className={`words-container grid ${isBoss ? "gap-1" : "w-3/4 gap-6"} grid-cols-${gridColCount} grid-rows-${gridRowCount} scaleImage-${gridRowCount} pb-4`}
+            className={`words-container grid ${isBoss || condensed === "true" ? "gap-1" : "w-3/4 gap-6"} grid-cols-${gridColCount} grid-rows-${gridRowCount} scaleImage-${gridRowCount} pb-4`}
         >
             {props.words.map((word: (IReadyData)) => {
                 const alreadyGuessed = props.guesses.find((guess) => {

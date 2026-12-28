@@ -1,6 +1,7 @@
 import { type Dispatch, type SetStateAction, useContext, useEffect, useState, } from "react";
 import { useLocation } from "react-router";
 import { motion } from 'motion/react';
+import { useFocusable } from '@noriginmedia/norigin-spatial-navigation-react';
 import type { IImageData, IReadyData, IWordData } from "../../../models/data.models.ts";
 import MainContext from "../../Context";
 import buttonize from "../../a11y/buttonize.ts";
@@ -35,6 +36,12 @@ export default function WordBoardItem(props: React.PropsWithChildren<IWordBoardI
         }
     };
 
+    const { ref, focused } = useFocusable({
+        onEnterPress: () => {
+            handleClick()
+        }
+    });
+
     useEffect(() => {
         // clicked item and regular item in the boss view
         if ((props.clicked && !isBoss) || (!props.clicked && isBoss)) {
@@ -54,7 +61,7 @@ export default function WordBoardItem(props: React.PropsWithChildren<IWordBoardI
             // on hover when not in boss view
         } else if (props.clicked === false && !isBoss) {
             setItemClass(
-                "hover:red:border-t-light-red hover:blue:border-t-light-blue hover:green:border-t-light-green picture:bg-t-picture-neutral",
+                "hover:red:border-t-light-red hover:blue:border-t-light-blue hover:green:border-t-light-green picture:bg-t-picture-neutral focused:red:border-t-light-red focused:blue:border-t-light-blue focused:green:border-t-light-green",
             );
             // minor changes for boss grid view
         } else if (isBoss) {
@@ -93,7 +100,8 @@ export default function WordBoardItem(props: React.PropsWithChildren<IWordBoardI
                    animate={props.clicked ? 'active' : 'inactive'}>
             <button
                 {...buttonize(handleClick)}
-                className={`w-full uppercase transition-colors font-black text-center rounded-xl border-2 ${!props.clicked && props.clicked !== null ? "cursor-pointer" : ""} ${size === "large" && !isBoss ? "text-4xl" : ""} ${size === "normal" && !isBoss ? "text-3xl" : ""} ${size === "small" && !isBoss ? "text-2xl" : ""} ${isBoss ? "text-xs py-4 px-1 break-all" : isImage ? "p-0" : "py-8 px-1"} ${itemClass} ${tempClass}`}
+                ref={ref}
+                className={`w-full uppercase transition-colors font-black text-center rounded-xl border-2 ${!props.clicked && props.clicked !== null ? "cursor-pointer" : ""} ${size === "large" && !isBoss ? "text-4xl" : ""} ${size === "normal" && !isBoss ? "text-3xl" : ""} ${size === "small" && !isBoss ? "text-2xl" : ""} ${isBoss ? "text-xs py-4 px-1 break-all" : isImage ? "p-0" : "py-8 px-1"} ${focused ? "focused" : ""} ${itemClass} ${tempClass}`}
                 style={{transition: props.clicked ? `background ${animationDelay}ms ease ${animationDelay}ms, color ${animationDelay}ms ease ${animationDelay}ms, border ${animationDelay}ms ease ${animationDelay}ms, filter ${animationDelay}ms ease ${animationDelay}ms` : 'none'}}
             >
                 {!isImage && (

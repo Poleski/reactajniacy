@@ -28,7 +28,8 @@ export default function Main() {
         lang: getDefault("lang", navigator.language.includes('pl') ? 'pl' : 'en'),
         size: localStorage.getItem("size") as IContext["size"] ?? "normal",
         bossView: getDefault("bossView", "list"),
-    })
+        condensed: getDefault('condensed', "false")
+    });
 
     const binaryThemeClassName = state.theme === "light" ? "light" : "dark";
 
@@ -63,7 +64,7 @@ export default function Main() {
             }}
         >
             <main
-                className={`${binaryThemeClassName} bg-t-light ${isBoss ? "p-2" : "pt-2 pb-4 pl-4 pr-4"} text-black border-bg-t-dark dark:bg-t-dark dark:text-white dark:border-bg-t-light h-screen font-main ${bgColorClassName}`}
+                className={`${binaryThemeClassName} ${isBoss ? "p-2" : "pt-2 pb-4 pl-4 pr-4"} text-black border-bg-t-dark ${coop ? bgColorClassName : "bg-t-light dark:bg-t-dark"} dark:text-white dark:border-bg-t-light h-screen font-main`}
             >
                 <Header
                     dispatch={dispatch}

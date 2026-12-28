@@ -10,7 +10,7 @@ interface IFieldTypesProps {
 }
 
 export default function FieldTypes(props: React.PropsWithChildren<IFieldTypesProps>) {
-    const { lang, size } = useContext(MainContext);
+    const { lang } = useContext(MainContext);
     const [searchParams] = useSearchParams();
     const [prevType, setPrevType] = useState(searchParams.get("prevType"))
     const defaultCheck = prevType ? Number.parseInt(prevType) : 0;
@@ -41,7 +41,7 @@ export default function FieldTypes(props: React.PropsWithChildren<IFieldTypesPro
         <fieldset className="mb-4">
             <label
                 htmlFor="type"
-                className={`flex justify-between mb-2 font-bold ${size === "large" ? "text-2xl" : ""}${size === "small" ? "text-sm" : ""}`}
+                className="flex justify-between mb-2 font-bold text-2xl"
             >
                 <span>{labels.types[lang].topLabel}</span>
                 <span>{labels.types[lang].coopLabel}</span>
@@ -50,7 +50,7 @@ export default function FieldTypes(props: React.PropsWithChildren<IFieldTypesPro
                 name="type"
                 id="type"
                 defaultValue={defaultCheck}
-                className={`border-2 rounded-md p-2 pt-1 pb-1 w-40 cursor-pointer ${size === "large" ? "text-2xl w-50" : ""}${size === "small" ? "text-sm" : ""}`}
+                className="border-2 rounded-md p-2 pt-1 pb-1 text-2xl w-60 cursor-pointer align-top"
                 onChange={handleChange}
             >
                 {type.map((type, index) => {
@@ -62,7 +62,7 @@ export default function FieldTypes(props: React.PropsWithChildren<IFieldTypesPro
                 })}
             </select>
             <label
-                className={`cursor-pointer inline-block mb-1 ${size === "large" ? "text-2xl" : ""}${size === "small" ? "text-sm" : ""}`}
+                className="cursor-pointer inline-block mb-1 text-2xl"
             >
                 <input
                     type="checkbox"
@@ -73,7 +73,7 @@ export default function FieldTypes(props: React.PropsWithChildren<IFieldTypesPro
                     className="appearance-none peer"
                 />
                 <span
-                    className={`fake-input inline-block border-2 p-2 ml-2 text-t-light border-t-dark dark:border-white dark:text-t-dark dark:bg-t-dark rounded-sm align-middle peer-checked:bg-t-dark dark:peer-checked:bg-white ${size === "large" ? "text-2xl" : ""}${size === "small" ? "text-sm" : ""}`}
+                    className="fake-input inline-block border-2 p-1.75 ml-2 text-t-light border-t-dark dark:border-white dark:text-t-dark dark:bg-t-dark rounded-sm align-middle peer-checked:bg-t-dark dark:peer-checked:bg-white text-2xl"
                 >
                     <FaCheck/>
                 </span>

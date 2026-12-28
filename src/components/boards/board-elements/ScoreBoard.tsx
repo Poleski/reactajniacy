@@ -26,7 +26,7 @@ type IPlayerColorClass = {
 export function ScoreBoard(
     props: React.PropsWithChildren<IScoreBoardProps>,
 ) {
-    const {lang, size, animationDelay} = useContext(MainContext);
+    const {lang, size, condensed, animationDelay} = useContext(MainContext);
     const playerColorClass: IPlayerColorClass = {
         red: "text-t-light-red picture:bg-t-light-red coop:text-t-light-coop picture:coop:bg-t-light-coop",
         blue: "text-t-light-blue picture:bg-t-light-blue",
@@ -39,7 +39,7 @@ export function ScoreBoard(
         props.playerOrder.length === 2 ? "flex-1/2" : "flex-1/3";
 
     return (
-        <div className="scoreboard-container w-1/4">
+        <div className={`scoreboard-container ${condensed === "true" ? "w-1/6" : "w-1/4"}`}>
             <div className="player-toggle-container center">
                 <ScoreBoardToggle
                     activePlayer={props.activePlayer}
@@ -66,7 +66,7 @@ export function ScoreBoard(
                 {props.playerOrder.map((player, index) => (
                     <ul
                         key={player}
-                        className={`player-guesses flex-50 text-center ${size === "large" ? "text-3xl" : ""} ${size === "normal" ? "text-3xl" : ""} ${size === "small" ? "text-2xl" : ""} font-black ${guessListWidthClass}`}
+                        className={`player-guesses flex-50 text-center ${condensed === "false" && (size === "large" || size === "normal") ? "text-3xl" : ""} ${condensed === "false" && size === "small" ? "text-2xl" : ""} font-black ${guessListWidthClass}`}
                     >
                         {props.guesses.filter((guess) => guess.guessedBy === index).map((guess) => (
                             <motion.li

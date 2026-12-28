@@ -16,7 +16,7 @@ function generateSeed(length = 10) {
 }
 
 export default function FieldSeed() {
-    const {lang, size} = useContext(MainContext);
+    const {lang} = useContext(MainContext);
     const inputRef = useRef<HTMLInputElement>(null);
 
     const handleClick = () => {
@@ -39,7 +39,7 @@ export default function FieldSeed() {
         <fieldset className="mb-4">
             <label
                 htmlFor="seed"
-                className={`block mb-2 font-bold ${size === "large" ? "text-2xl" : ""}${size === "small" ? "text-sm" : ""}`}
+                className="block mb-2 font-bold text-2xl"
             >
                 {labels.seed[lang]}
             </label>
@@ -51,10 +51,10 @@ export default function FieldSeed() {
                 defaultValue={generateSeed()}
                 onFocus={handleFocus}
                 onBlur={handleBlur}
-                className={`border-2 rounded-md p-2 pt-1 pb-1 w-40 ${size === "large" ? "text-2xl w-50" : ""}${size === "small" ? "text-sm" : ""}`}
+                className="border-2 rounded-md p-2 pt-1 pb-1 text-2xl w-60"
             />
             <button
-                className={`cursor-pointer p-2 border-2 rounded-md align-top ml-2 transition-colors dark:hover:bg-white dark:hover:text-t-dark dark:hover:border-white hover:bg-t-dark hover:text-white hover:border-t-dark ${size === "large" ? "text-2xl" : ""}${size === "small" ? "text-sm" : ""}`}
+                className="cursor-pointer p-2 border-2 rounded-md align-top ml-2 transition-colors dark:hover:bg-white dark:hover:text-t-dark dark:hover:border-white hover:bg-t-dark hover:text-white hover:border-t-dark text-2xl"
                 {...buttonize(handleClick)}
             >
                 <FaRandom/>

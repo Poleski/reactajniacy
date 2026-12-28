@@ -2,7 +2,7 @@ import { type Dispatch, useContext } from "react";
 import { BiFontSize } from "react-icons/bi";
 import { IoQrCode } from "react-icons/io5";
 import { LiaLanguageSolid } from "react-icons/lia";
-import { MdOutlineDarkMode, MdOutlineGridView } from "react-icons/md";
+import { MdOutlineDarkMode, MdOutlineGridView, MdOutlineZoomInMap } from "react-icons/md";
 import { useLocation } from "react-router";
 import MainContext from "./Context";
 import type { IContextTogglables } from "../models/context.models";
@@ -15,7 +15,7 @@ interface IHeaderProps {
 export default function Header(props: React.PropsWithChildren<IHeaderProps>) {
     const {pathname} = useLocation();
     const isBoss = pathname.includes("/boss/") || pathname.includes("/bosscoop/");    const dispatch = props.dispatch;
-    const { openModal } = useContext(MainContext);
+    const { condensed, openModal } = useContext(MainContext);
 
     const showQRCode = () => {
         openModal({type: "qrCode"});
@@ -25,7 +25,7 @@ export default function Header(props: React.PropsWithChildren<IHeaderProps>) {
     // Xmas: TbChristmasTree
 
     return (
-        <header className="pt-4 pb-8 text-right flex justify-end text-2xl">
+        <header className={`pt-4 pb-8 text-right flex justify-end text-2xl ${condensed === "true" ? "w-4/5 m-auto" : ""}`}>
             <button className="ml-3 cursor-pointer" {...buttonize(() => {
                 dispatch({type: "theme"})
             })}>
@@ -44,11 +44,18 @@ export default function Header(props: React.PropsWithChildren<IHeaderProps>) {
                 </button>
             )}
             {!isBoss && (
-                <button className="ml-3 cursor-pointer" {...buttonize(() => {
-                    dispatch({type: "size"})
-                })}>
-                    <BiFontSize/>
-                </button>
+                <>
+                    <button className="ml-3 cursor-pointer" {...buttonize(() => {
+                        dispatch({type: "size"})
+                    })}>
+                        <BiFontSize/>
+                    </button>
+                    <button className="ml-3 cursor-pointer" {...buttonize(() => {
+                        dispatch({type: "condensed"})
+                    })}>
+                        <MdOutlineZoomInMap />
+                    </button>
+                </>
             )}
             {!isBoss && pathname !== "/" && (
                 <button className="ml-3 cursor-pointer" {...buttonize(showQRCode)}>
