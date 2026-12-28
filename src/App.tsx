@@ -1,4 +1,5 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
+import { init } from '@noriginmedia/norigin-spatial-navigation-core';
 import "./App.css";
 import Main from "./components/Main";
 import Board from "./components/boards/Board";
@@ -19,7 +20,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "game/:type/:set/:seed",
-                element: <Board/>,
+                element: <Board coop={false} />,
                 loader,
             },
             {
@@ -27,9 +28,24 @@ const router = createBrowserRouter([
                 element: <BossBoard/>,
                 loader,
             },
+            {
+                path: "coop/:type/:set/:seed",
+                element: <Board coop={true} />,
+                loader,
+            },
+            {
+                path: "bosscoop/:type/:set/:seed/:player",
+                element: <BossBoard />,
+                loader,
+            },
         ],
     },
 ]);
+
+init({
+    debug: false,
+    visualDebug: false
+});
 
 export default function App() {
     return <RouterProvider router={router}/>;

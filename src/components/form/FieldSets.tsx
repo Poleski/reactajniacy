@@ -11,7 +11,7 @@ interface IFieldSetsProps {
 }
 
 export default function FieldSets(props: React.PropsWithChildren<IFieldSetsProps>) {
-    const {lang, size} = useContext(MainContext);
+    const {lang} = useContext(MainContext);
     const [searchParams] = useSearchParams();
     const prevSets: number = props.defaultSets > 0 ? props.defaultSets : (searchParams.get("prevSets") !== null ? Number.parseInt((searchParams.get("prevSets") as string)) : 0);
     const wordSets = prevSets ? deconstructSets(prevSets) : [1];
@@ -19,7 +19,7 @@ export default function FieldSets(props: React.PropsWithChildren<IFieldSetsProps
     return (
         <fieldset className="mb-4">
             <h2
-                className={`block mb-2 font-bold ${size === "large" ? "text-2xl" : ""}${size === "small" ? "text-sm" : ""}`}
+                className="block mb-2 font-bold text-2xl"
             >
                 {labels.sets[lang].topLabel}
             </h2>
@@ -28,7 +28,7 @@ export default function FieldSets(props: React.PropsWithChildren<IFieldSetsProps
                     return (
                         <li key={set}>
                             <label
-                                className={`cursor-pointer inline-block mb-1 ${size === "large" ? "text-2xl" : ""}${size === "small" ? "text-sm" : ""}`}
+                                className="cursor-pointer inline-block mb-1 text-2xl"
                             >
                                 <input
                                     type="checkbox"
@@ -39,7 +39,7 @@ export default function FieldSets(props: React.PropsWithChildren<IFieldSetsProps
                                     className="appearance-none peer"
                                 />
                                 <span
-                                    className={`fake-input inline-block border-2 p-0.5 text-t-light border-t-dark dark:border-white dark:text-t-dark dark:bg-t-dark rounded-sm align-middle peer-checked:bg-t-dark dark:peer-checked:bg-white ${size === "large" ? "text-2xl" : ""}${size === "small" ? "text-sm" : ""}`}
+                                    className="fake-input inline-block border-2 p-0.5 text-t-light border-t-dark dark:border-white dark:text-t-dark dark:bg-t-dark rounded-sm align-middle peer-checked:bg-t-dark dark:peer-checked:bg-white text-2xl"
                                 >
 									<FaCheck/>
 								</span>

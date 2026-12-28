@@ -1,22 +1,27 @@
-import { type Dispatch, type SetStateAction, useContext } from "react";
+import { type Dispatch, type SetStateAction, useContext, useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { wordArrays, gameTypes, defaultGameSets } from "../../data/data";
+import { wordArrays, gameTypes, gameTypesCoop, defaultGameSets } from "../../data/data";
 import { labels } from "../../data/formLabels";
 import MainContext from "../Context";
+import { FaCheck } from "react-icons/fa6";
 
 interface IFieldTypesProps {
     handleChange: Dispatch<SetStateAction<number>>
 }
 
 export default function FieldTypes(props: React.PropsWithChildren<IFieldTypesProps>) {
-    const {lang, size} = useContext(MainContext);
+    const { lang } = useContext(MainContext);
     const [searchParams] = useSearchParams();
-    const prevType = searchParams.get("prevType");
+    const [prevType, setPrevType] = useState(searchParams.get("prevType"))
     const defaultCheck = prevType ? Number.parseInt(prevType) : 0;
+    const [coop, setCoop] = useState(searchParams.get("coop") === "true");
+    const [type, setTypes] = useState<Partial<keyof typeof defaultGameSets>[]>([...gameTypes]);
 
     const handleChange = (e: React.ChangeEvent<HTMLSelectElement>)=> {
+        setPrevType("1");
         const value = Number.parseInt(e.target.value) - 1;
-        const defaultSet = defaultGameSets[gameTypes[value]];
+        const gameTypesValue = coop ? gameTypesCoop[value] : gameTypes[value]
+        const defaultSet = defaultGameSets[gameTypesValue];
         const defaultSetIndex = defaultSet ? wordArrays.indexOf(defaultSet) : -1;
 
         if (defaultSetIndex > -1) {
@@ -24,22 +29,31 @@ export default function FieldTypes(props: React.PropsWithChildren<IFieldTypesPro
         }
     }
 
+    const handleChangeCoop = ()=> {
+        setCoop(!coop);
+    }
+
+    useEffect(() => {
+        setTypes(coop ? [...gameTypesCoop] : [...gameTypes]);
+    }, [coop])
+
     return (
         <fieldset className="mb-4">
             <label
                 htmlFor="type"
-                className={`block mb-2 font-bold ${size === "large" ? "text-2xl" : ""}${size === "small" ? "text-sm" : ""}`}
+                className="flex justify-between mb-2 font-bold text-2xl"
             >
-                {labels.types[lang].topLabel}
+                <span>{labels.types[lang].topLabel}</span>
+                <span>{labels.types[lang].coopLabel}</span>
             </label>
             <select
                 name="type"
                 id="type"
                 defaultValue={defaultCheck}
-                className={`border-2 rounded-md p-2 pt-1 pb-1 w-full cursor-pointer ${size === "large" ? "text-2xl" : ""}${size === "small" ? "text-sm" : ""}`}
+                className="border-2 rounded-md p-2 pt-1 pb-1 text-2xl w-60 cursor-pointer align-top"
                 onChange={handleChange}
             >
-                {gameTypes.map((type, index) => {
+                {type.map((type, index) => {
                     return (
                         <option key={type} value={index + 1} className="dark:bg-t-dark dark:text-white">
                             {labels.types[lang][type]}
@@ -47,6 +61,23 @@ export default function FieldTypes(props: React.PropsWithChildren<IFieldTypesPro
                     );
                 })}
             </select>
+            <label
+                className="cursor-pointer inline-block mb-1 text-2xl"
+            >
+                <input
+                    type="checkbox"
+                    name="coop"
+                    id=""
+                    defaultChecked={coop}
+                    onChange={handleChangeCoop}
+                    className="appearance-none peer"
+                />
+                <span
+                    className="fake-input inline-block border-2 p-1.75 ml-2 text-t-light border-t-dark dark:border-white dark:text-t-dark dark:bg-t-dark rounded-sm align-middle peer-checked:bg-t-dark dark:peer-checked:bg-white text-2xl"
+                >
+                    <FaCheck/>
+                </span>
+            </label>
         </fieldset>
     );
 }
