@@ -1,5 +1,5 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
-import { init } from '@noriginmedia/norigin-spatial-navigation-core';
+import { init, setKeyMap } from '@noriginmedia/norigin-spatial-navigation-core';
 import "./App.css";
 import Main from "./components/Main";
 import Board from "./components/boards/Board";
@@ -11,11 +11,11 @@ import { loader } from "./components/router/loader";
 const router = createBrowserRouter([
     {
         path: "/",
-        element: <Main/>,
+        element: <Main />,
         children: [
             {
                 index: true,
-                element: <GameForm/>,
+                element: <GameForm />,
                 action,
             },
             {
@@ -25,7 +25,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "boss/:type/:set/:seed",
-                element: <BossBoard/>,
+                element: <BossBoard />,
                 loader,
             },
             {
@@ -47,6 +47,14 @@ init({
     visualDebug: false
 });
 
+setKeyMap({
+    left: [37, 100],
+    right: [39, 102],
+    up: [38, 98],
+    down: [40, 104],
+    enter: [13, 101]
+})
+
 export default function App() {
-    return <RouterProvider router={router}/>;
+    return <RouterProvider router={router} />;
 }
